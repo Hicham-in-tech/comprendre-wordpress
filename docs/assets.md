@@ -8,7 +8,8 @@
 | `public/assets/carnet.webp` | Image générée · ImageGen intégré | Visuel fictif créé pour le cours. Aucune marque représentée. | Carnet, aperçu de site et catalogue |
 | `public/assets/sac.webp` | Image générée · ImageGen intégré | Visuel fictif créé pour le cours. Aucune marque représentée. | Sac en toile du catalogue |
 | `public/assets/trousse.webp` | Image générée · ImageGen intégré | Visuel fictif créé pour le cours. Aucune marque représentée. | Trousse du catalogue |
-| `public/assets/wordpress.svg` | [W Mark officiel](https://s.w.org/style/images/about/WordPress-logotype-wmark.pdf), proposé sur [WordPress.org](https://wordpress.org/about/logos/) | Marque WordPress Foundation. Usage référentiel dans le cours suivant la [politique de marque](https://wordpressfoundation.org/trademark-policy/). Forme vectorielle préservée. | Composant WordPress et favicon |
+| `public/assets/wordpress.svg` | [W Mark officiel](https://s.w.org/style/images/about/WordPress-logotype-wmark.pdf), proposé sur [WordPress.org](https://wordpress.org/about/logos/) | Marque WordPress Foundation. Usage référentiel dans le cours suivant la [politique de marque](https://wordpressfoundation.org/trademark-policy/). Forme vectorielle préservée. | Illustration du composant WordPress dans le cours |
+| `public/assets/course-icon.svg` | SVG original du projet | Création pour le cours | Icône de l’onglet du navigateur |
 | `lucide-react` et `public/assets/licenses/lucide.txt` | [Lucide](https://lucide.dev/) | ISC, avec notices des icônes héritées dans le fichier de licence | Icônes neutres des contrôles, ressources et schémas |
 | `@fontsource-variable/inter`, `@fontsource-variable/manrope` et `public/assets/licenses/` | [Inter](https://fontsource.org/fonts/inter), [Manrope](https://fontsource.org/fonts/manrope) | SIL Open Font License 1.1 pour les deux familles | Polices WOFF2 servies par le build local |
 
