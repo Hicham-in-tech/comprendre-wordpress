@@ -13,6 +13,53 @@ const migration = [
   ['Tester le site', 'Vérifiez les pages, les images, les formulaires et le panier. Contrôlez les accès, les mises à jour et les sauvegardes.'],
 ] as const
 
+function HostingGuides() {
+  return <section className="hosting-guides spaced" aria-labelledby="hosting-guides-title">
+    <h2 id="hosting-guides-title">Publier un vrai site WordPress</h2>
+    <p>Choisissez selon ce que vous souhaitez mettre en ligne. Pour une démonstration en classe, l’enseignant peut utiliser son propre compte admissible. Vercel fixe l’âge minimum à 16 ans. AeonFree exige l’âge légal pour conclure un contrat.</p>
+    <div className="split split--equal">
+      <article className="subpanel hosting-guide" aria-labelledby="vercel-guide-title">
+        <div>
+          <p className="small-label">Interface publique sous Next.js</p>
+          <h3 id="vercel-guide-title">Vercel</h3>
+          <p>Dans ce montage, appelé <em>headless</em>, Vercel héberge ce que voient les visiteurs. WordPress, son administration et sa base restent chez un hébergeur WordPress.</p>
+        </div>
+        <a className="button button--primary" href={sources.vercelWordPress} target="_blank" rel="noopener noreferrer" aria-label="Lire le guide Vercel (nouvel onglet)">Lire le guide Vercel</a>
+        <ol className="hosting-steps">
+          <li><strong>Préparer WordPress.</strong> Mettez le CMS en ligne chez un hébergeur PHP et MySQL ou MariaDB. Utilisez une adresse HTTPS accessible depuis Vercel.</li>
+          <li><strong>Activer WPGraphQL.</strong> Installez cette extension depuis l’administration WordPress. Relevez l’adresse de l’API dans ses réglages, par exemple <code>https://cms.exemple.com/graphql</code>.</li>
+          <li><strong>Déployer le modèle.</strong> Suivez l’exemple <code>cms-wordpress</code> du guide, puis importez le dépôt de l’interface Next.js dans Vercel. Indiquez l’adresse de l’API dans la variable <code>WORDPRESS_API_URL</code> et lancez le déploiement.</li>
+          <li><strong>Vérifier le résultat.</strong> Ouvrez l’adresse <code>.vercel.app</code> et vérifiez qu’un article publié dans WordPress s’affiche.</li>
+        </ol>
+        <p className="microcopy">Les mises en page Astra ou Elementor et le panier WooCommerce demandent une intégration spécifique dans cette interface.</p>
+      </article>
+
+      <article className="subpanel hosting-guide" aria-labelledby="aeonfree-guide-title">
+        <div>
+          <p className="small-label">Installation WordPress avec PHP et MySQL</p>
+          <h3 id="aeonfree-guide-title">AeonFree</h3>
+          <p>AeonFree propose un hébergement où le site public, l’administration WordPress et la base fonctionnent ensemble.</p>
+        </div>
+        <a className="button button--primary" href={sources.aeonFreeSignup} target="_blank" rel="noopener noreferrer" aria-label="Ouvrir l’inscription AeonFree (nouvel onglet)">Ouvrir l’inscription AeonFree</a>
+        <ol className="hosting-steps">
+          <li><strong>Préparer l’hébergement.</strong> Une fois le compte AeonFree activé par e-mail, créez un hébergement depuis le tableau de bord et choisissez un sous-domaine ou un domaine que vous possédez.</li>
+          <li><strong>Installer un site neuf.</strong> Dans le panneau d’hébergement, ouvrez Softaculous, choisissez WordPress puis lancez l’installation. Choisissez le domaine et laissez le champ <em>In Directory</em> vide pour installer le site à la racine.</li>
+          <li><strong>Ouvrir le site.</strong> Configurez le certificat HTTPS pour le domaine et vérifiez l’accueil ainsi que l’accès à <code>/wp-admin/</code>. Testez les pages, les images et les extensions utiles au projet.</li>
+        </ol>
+        <details className="disclosure">
+          <summary>Migrer un site XAMPP existant</summary>
+          <ol>
+            <li>Sauvegardez les fichiers WordPress et exportez la base au format SQL depuis phpMyAdmin en local.</li>
+            <li>Créez une base MySQL sur l’hébergement, puis importez l’export dans son phpMyAdmin. Transférez les fichiers WordPress dans le dossier public du domaine indiqué par le panneau.</li>
+            <li>Renseignez les nouveaux paramètres de connexion dans <code>wp-config.php</code> sur l’hébergement. Mettez à jour les anciennes URL avec un outil de migration WordPress, puis testez le site en HTTPS.</li>
+          </ol>
+          <p>Gardez les sauvegardes, les exports SQL et les identifiants hors du dépôt public et du dossier web.</p>
+        </details>
+      </article>
+    </div>
+  </section>
+}
+
 export function Publish({ reduced }: { reduced: boolean }) {
   const [step, setStep] = useState(0)
   const ready = step >= 2
@@ -43,6 +90,7 @@ export function Publish({ reduced }: { reduced: boolean }) {
       </div>
     </Panel>
     <div className="note-box"><Lock size={21} /><p>Sur un hébergement, le serveur, PHP et la base gardent leurs rôles. Utilisez un environnement de production adapté et gardez XAMPP, la base locale et son administration à l’abri des accès publics.</p></div>
+    <HostingGuides />
     <Concepts items={[
       ['Hébergement', 'C’est l’environnement distant où tournent le serveur web, PHP et la base compatible.', 'Il permet de rendre le site accessible depuis Internet.', 'Le navigateur joint le serveur par le domaine. WordPress utilise les fichiers et la base du site hébergé.'],
       ['Domaine et HTTPS', 'Le domaine fournit l’adresse du site. HTTPS protège les échanges HTTP en transit.', 'Ils rendent le site identifiable et sécurisent la connexion.', 'Le domaine permet de trouver le serveur, qui présente un certificat lors de la connexion HTTPS.'],

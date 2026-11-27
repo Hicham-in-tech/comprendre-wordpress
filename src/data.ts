@@ -18,6 +18,8 @@ export const sources = {
   store: 'https://woocommerce.com/documentation/woocommerce/',
   orders: 'https://woocommerce.com/document/high-performance-order-storage/',
   migration: 'https://developer.wordpress.org/advanced-administration/upgrade/migrating/',
+  vercelWordPress: 'https://vercel.com/kb/guide/wordpress-with-vercel',
+  aeonFreeSignup: 'https://web.aeonfree.com/signup',
 } as const
 
 type Chapter = {

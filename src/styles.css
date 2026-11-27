@@ -483,6 +483,18 @@ th:nth-child(2) { width: 32%; }
 .migration-transfer { display: grid; align-content: center; justify-items: center; gap: 5px; color: #396e95; }
 .migration-steps { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 6px; margin: 12px 0; }
 .migration-steps .button { padding-inline: 6px; gap: 5px; }
+.hosting-guides > p { margin: 7px 0 14px; max-width: 82ch; }
+.hosting-guides > .split { align-items: stretch; }
+.hosting-guide { display: flex; flex-direction: column; align-items: flex-start; gap: 11px; }
+.hosting-guide h3 { margin: 3px 0 5px; font-family: var(--heading-font); font-size: 1.35rem; }
+.hosting-guide .small-label { color: var(--blue-dark); }
+.hosting-guide > a { text-decoration: none; }
+.hosting-guide > .microcopy { margin: 0; }
+.hosting-guide > .disclosure { width: 100%; margin: 0; background: #fff; }
+.hosting-steps { margin: 0; padding-inline-start: 1.55em; color: var(--muted); }
+.hosting-steps li + li, .hosting-guide .disclosure li + li { margin-top: 7px; }
+.hosting-steps li::marker { color: var(--blue-dark); font-weight: 750; }
+.hosting-steps strong { color: var(--ink); }
 .recap-map { margin-bottom: 10px; }
 .recap-node-buttons { display: none; }
 .practice-section { padding: 15px; border: 1px solid var(--border); border-radius: 8px; background: #fff; margin-top: 14px; }
