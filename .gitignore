@@ -1,0 +1,10 @@
+node_modules/
+dist/
+playwright-report/
+test-results/
+.vercel/
+.openai/
+.env
+.env.*
+*.pptx
+/WORDPRESS_ECOSYSTEM_CODEX.md
